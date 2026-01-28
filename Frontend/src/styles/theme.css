@@ -1,0 +1,28 @@
+/* src/styles/theme.css */
+:root {
+  /* Light Mode (Default) */
+  --bg-color: #f4f4f9;
+  --card-bg: #ffffff;
+  --text-main: #333333;
+  --text-secondary: #666666;
+  --primary-color: #e23744; /* Zomato-ish Red */
+  --primary-hover: #d32f2f;
+  --input-bg: #f0f0f0;
+  --border-color: #dddddd;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark Mode */
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-main: #ffffff;
+    --text-secondary: #aaaaaa;
+    --primary-color: #ff6b6b;
+    --primary-hover: #ff5252;
+    --input-bg: #2c2c2c;
+    --border-color: #444444;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+}

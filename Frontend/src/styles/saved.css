@@ -1,0 +1,101 @@
+/* src/styles/saved.css */
+@import './theme.css';
+
+/* Define variables if theme.css isn't loading them correctly, 
+   otherwise rely on your @import */
+:root {
+  --bg-color: #000;
+  --text-main: #fff;
+  --card-bg: #1a1a1a;
+  --border-color: #333;
+}
+
+.saved-container {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  padding-bottom: 80px; /* Space for bottom nav */
+  color: var(--text-main);
+}
+
+.saved-header {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  background-color: rgba(0, 0, 0, 0.85); /* Slightly darker for better readability */
+  backdrop-filter: blur(10px);
+  z-index: 100; /* High z-index to stay on top */
+}
+
+.saved-header h2 {
+  font-size: 1.2rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.saved-icon-large {
+  font-size: 1.4rem;
+  color: var(--text-main);
+}
+
+/* --- The Grid Layout --- */
+.saved-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 items per row exactly */
+  gap: 2px; /* Small gap like Instagram/TikTok */
+  margin-top: 2px;
+}
+
+.saved-item {
+  position: relative;
+  background-color: var(--card-bg);
+  aspect-ratio: 9 / 16; /* Standard vertical video ratio */
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.saved-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures video fills the square/rectangle without stretching */
+  transition: transform 0.2s ease;
+}
+
+/* Subtle zoom effect on hover */
+.saved-item:hover .saved-thumbnail {
+  transform: scale(1.05);
+}
+
+/* Overlay for play count */
+.saved-overlay {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  color: white;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+  pointer-events: none; /* Allows click to pass through to the video */
+}
+
+/* --- Utility States --- */
+.saved-loading,
+.saved-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #888;
+}
+
+.saved-empty h3 {
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
